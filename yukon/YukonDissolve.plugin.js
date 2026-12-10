@@ -33,11 +33,11 @@ module.exports = class YukonDissolve {
       brightness: cssNum("--sg-wallpaper-brightness", 1),
       contrast: cssNum("--sg-wallpaper-contrast", 1.3),
       saturation: cssNum("--sg-wallpaper-saturation", 1.9),
-      warp: cssNum("--sg-wallpaper-warp", 1),
+      warp: cssNum("--sg-wallpaper-warp", 1.5),
       speed: cssNum("--sg-wallpaper-speed", 1),
       fps: Math.min(60, Math.max(5, cssNum("--sg-wallpaper-fps", 30))),
       softness: cssNum("--sg-wallpaper-softness", 10),
-      res: Math.min(1, Math.max(0.15, cssNum("--sg-wallpaper-res", 1)))
+      res: Math.min(1, Math.max(0.15, cssNum("--sg-wallpaper-res", 0.65)))
     });
     let settings = readSettings();
 
