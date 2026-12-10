@@ -18,7 +18,7 @@
   --sg-wallpaper-speed: 1;
   --sg-wallpaper-fps: 30;
   --sg-wallpaper-softness: 10;
-  --sg-wallpaper-res: 1;
+  --sg-wallpaper-res: 0.65;
 
   --sg-header: rgba(12, 12, 17, 0.31);
   --sg-header-dark: rgba(12, 12, 17, 0.5);
@@ -26,7 +26,7 @@
   --sg-surface-soft: rgba(12, 12, 17, 0.15);
   --sg-surface-strong: rgba(12, 12, 17, 0.25);
   --sg-inner: rgba(53, 53, 53, 0.645);
-  --sg-surface-hover: rgba(255, 255, 255, 0.20);
+  --sg-surface-hover: rgba(12, 12, 17, 0.40);
   --sg-surface-active: rgba(255, 255, 255, 0.16);
   --sg-pane-opacity: 0.24;
   --sg-pane-blur: 18px;
@@ -241,14 +241,26 @@ body,
   pointer-events: none;
 }
 
-[class*="channelTextArea_"]:focus-within {
-  
+/* [class*="channelTextArea_"]:focus-within {
+  background-color: var(--sg-tinted);
+}  */
+
+/* franja de reply */
+[class*="stackedBars_2x8-Qn"] {
+    background: var(--sg-tinted);
 }
+/* por si el scroller o las filas tienen fondo propio */
+[class*="autocompleteInner_"] [class*="scroller_"] {
+  background: transparent !important;
+  border: 1px solid var(--sg-border-soft);
+  border-radius: var(--sg-radius-small);
+}
+
 
 [class*="autocomplete_"][class*="autocompleteAttached_"],
 [class*="autocompleteInner_"] {
   backdrop-filter: blur(28px);
-  background-color: var(--sg-surface-soft);
+  background-color: transparent;
   border-radius: var(--sg-radius-small);
 }
 
@@ -366,6 +378,10 @@ button,
   background-color: var(--sg-tinted-hover); 
 }
 
+[class*="editor_uNafB1"][data-slate-placeholder] {
+  color: var(--text-danger) !important;
+}
+
 [class*="button_F7qvhY"] {
   border: solid 1px var(--sg-line) !important;
 } 
@@ -457,7 +473,7 @@ body {
 /* [class*="quickswitcher_"] Necesito ver que hace xd */
 
 [class*="menu_"][role="menu"],
-[class*="container_dvN-MP"], [class*="floating_FrbQJp"] {
+[class*="container_dvN-MP"], [class*="floating_FrbQJp"], [class*="bar_t1P8Sn"] {
   background: var(--sg-header) !important;
   border: 1px solid var(--sg-border) !important;
   border-radius: var(--sg-radius-medium) !important;
@@ -491,6 +507,35 @@ body {
     -webkit-backdrop-filter: none !important;
     will-change: transform;
 }
+
+[class*="container_cbVzxY"] {
+  backdrop-filter: blur(var(--sg-blur));
+  background-color: var(--sg-);
+  border: 1px solid var(--sg-border-soft);
+}
+
+[class*="item_lm2_KW"] {
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+[class*="divider_lm2_KW"]  {
+  background: var(--sg-border-soft);
+}
+
+[class*="itemIcon_lm2_KW"] {
+  color: #F5F5F7;
+}
+
+[class*="popoverRoot_81IzEA"] {
+  backdrop-filter: blur(var(--sg-blur));
+  border-radius: var(--sg-radius-medium);
+}
+
+[class*="popover_81IzEA"] {
+  background-color: var(--sg-tinted);
+  border: 1px solid var(--sg-border-soft);
+}
   
 [class*="root_ZhNJfE root__KoJTP small__KoJTP fullscreenOnMobile__KoJTP"] {
   backdrop-filter: blur(calc(var(--sg-blur) + 4px));
@@ -505,6 +550,11 @@ body {
   transition: background-color var(--sg-transition), border-color var(--sg-transition), box-shadow var(--sg-transition);
 }
 
+[class*="orbWalletContainerLayout_"] {
+  backdrop-filter: blur(var(--sg-blur));
+  border: 1px solid var(--sg-border-soft);
+}
+
 [class*="container_9U6LUN"] {
   background-color: var(--sg-tinted) !important;
   backdrop-filter: saturate(160%) !important;
@@ -515,13 +565,29 @@ body {
   background: transparent !important;
 }
 
+[class*="headerContainer_utcclU"] {
+  backdrop-filter: blur(calc(var(--sg-blur) + 4px));
+  background-color: var(--sg-tinted) !important;
+  border: 1px solid var(--sg-border);
+}
+
+[class*="scroller_utcclU"] {
+  backdrop-filter: blur(calc(var(--sg-blur) + 4px));
+  background-color: var(--sg-tinted) !important;
+  border-top: none;
+  border-right: 1px solid var(--sg-border);
+  border-bottom: 1px solid var(--sg-border);
+  border-left: 1px solid var(--sg-border);
+}
+
 [class*="scrim_"] {
-  background: rgba(0, 0, 0, 0.5) !important;
+  background: var(--sg-tinted) !important;
+  backdrop-filter: blur(var(--sg-blur));
 }
 
-[class*="plateMuted_Y-8oZW"] {
+/* [class*="plateMuted_Y-8oZW"] {
 
-}
+} */
 
 
 /* .message_LE5yVN */
@@ -530,7 +596,13 @@ body {
    POPUPS 
    ===================================================================== */
 
-[class*="popout_"],
+[class*="popout_"] {
+  background: transparent !important;
+  border: 1px solid var(--sg-border) !important;
+  border-radius: var(--sg-radius-small) !important;
+  backdrop-filter: blur(calc(var(--sg-blur) + 4px));
+}
+
 [class*="wrapper_Z0MHyc"] {
   background: var(--sg-inner) !important;
   border-radius: var(--sg-radius-small) !important;
@@ -554,11 +626,6 @@ body {
 [class*="header_-sZhZn"] {
   background: var(--sg-header) !important;
   color: var(--spice-text);
-}
-
-/* por si el scroller o las filas tienen fondo propio */
-[class*="autocompleteInner_"] [class*="scroller_"] {
-  background: transparent !important;
 }
 
 [class*="unicodeShortcut_ufks4w"] {
@@ -596,6 +663,16 @@ color: var(--sg-text) !important;
 .tabBar_zrUwGA .addFriend_zrUwGA.addFriend_zrUwGA.addFriend_zrUwGA:hover {
     background-color: var(--sg-surface-hover);
     color: var(--status-positive-text);
+}
+
+/* boton de descarga hover */
+[class*="hoverButton_n2rO26"] {
+  background-color: var(--sg-surface);
+  backdrop-filter: blur(var(--sg-blur));
+}
+
+[class*="hoverButton_n2rO26"]:hover {
+  background-color: var(--sg-surface-hover);
 }
 
 
